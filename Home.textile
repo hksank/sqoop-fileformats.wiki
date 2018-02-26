@@ -1,0 +1,32 @@
+Welcome to the sqoop-fileformats wiki!
+# sqoop-fileformats
+
+
+=>  sqoop import --connect "jdbc:mysql://quickstart.cloudera:3306/retail_db" --password cloudera --username retail_db --table orders --as-textfile --fields-terminated-by '\t' --target-dir /user/cloudera/problem5/text -m 1
+ 
+=>  sqoop import --connect "jdbc:mysql://quickstart.cloudera:3306/retail_db" --password cloudera --username retail_dba --table orders --as-avrodatafile --fields-terminated-by '\t' --target-dir /user/cloudera/problem5/avro -m 1
+
+ =>  sqoop import --connect "jdbc:mysql://quickstart.cloudera:3306/retail_db" --password cloudera --username retail_dba --table orders --as-parquetfile --fields-terminated-by '\t' --target-dir /user/cloudera/problem5/parquet -m 1
+ 
+ => sqoop import --connect "jdbc:mysql://quickstart.cloudera:3306/retail_db" --password cloudera --username retail_dba --table orders--compression-codec=snappy  --as-parquetfile --fields-terminated-by '\t' --target-dir /user/cloudera/problem5/parquet_snappy -m 1
+
+sqoop import
+[cloudera@quickstart ~]$ hdfs dfs -ls -h /user/cloudera/problem5/test
+Found 2 items
+-rw-r--r--   1 cloudera cloudera          0 2018-02-26 09:14 /user/cloudera/problem5/test/_SUCCESS
+-rw-r--r--   1 cloudera cloudera      2.9 M 2018-02-26 09:14 /user/cloudera/problem5/test/part-m-00000
+[cloudera@quickstart ~]$ hdfs dfs -ls -h /user/cloudera/problem5/avro
+Found 2 items
+-rw-r--r--   1 cloudera cloudera          0 2018-02-26 09:24 /user/cloudera/problem5/avro/_SUCCESS
+-rw-r--r--   1 cloudera cloudera      1.7 M 2018-02-26 09:24 /user/cloudera/problem5/avro/part-m-00000.avro
+[cloudera@quickstart ~]$ hdfs dfs -ls -h /user/cloudera/problem5/parquet
+Found 3 items
+drwxr-xr-x   - cloudera cloudera          0 2018-02-26 09:26 /user/cloudera/problem5/parquet/.metadata
+drwxr-xr-x   - cloudera cloudera          0 2018-02-26 09:27 /user/cloudera/problem5/parquet/.signals
+-rw-r--r--   1 cloudera cloudera    476.8 K 2018-02-26 09:27 /user/cloudera/problem5/parquet/295b2e2b-b916-4ef2-bd61-1265ae815894.parquet
+[cloudera@quickstart ~]$ hdfs dfs -ls -h /user/cloudera/problem5/parquet_snappy
+Found 3 items
+drwxr-xr-x   - cloudera cloudera          0 2018-02-26 09:31 /user/cloudera/problem5/parquet_snappy/.metadata
+drwxr-xr-x   - cloudera cloudera          0 2018-02-26 09:32 /user/cloudera/problem5/parquet_snappy/.signals
+-rw-r--r--   1 cloudera cloudera    476.8 K 2018-02-26 09:32 /user/cloudera/problem5/parquet_snappy/b759b442-36e7-4fe4-824b-97f42d08821f.parquet
+[cloudera@quickstart ~]$ 
